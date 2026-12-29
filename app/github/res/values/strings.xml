@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="support">Support Spike</string>
-  <string name="fits_t">The picture fits</string>
-  <string name="support_h">Spike is free. If it saves you time, you can support it with any amount you like.\n\nScan the code with your phone. You pay at Stripe, through byphil.eu.\n\nYou will not be asked again. You find this page under More.</string>
+  <string name="support_t">Spike is free. You can support it.</string>
+  <string name="support_h">Scan the code with your phone and choose any amount. You pay at Stripe, through byphil.eu.</string>
+  <string name="pay_h">Already paid? Enter your payment ID to hide support.byphil in the corner.</string>
+  <string name="pay_hint">Payment ID</string>
+  <string name="pay_bad">This doesn\'t look like a payment ID. It has at least 6 letters or numbers.</string>
+  <string name="hide">Hide</string>
+  <string name="hidden_t">Thank you</string>
+  <string name="hidden_h">support.byphil is hidden. You can bring it back under More.</string>
+  <string name="paid_h">support.byphil is hidden in the corner.</string>
+  <string name="show_again">Show it again</string>
 </resources>

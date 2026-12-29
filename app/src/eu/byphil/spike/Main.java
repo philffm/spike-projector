@@ -124,7 +124,7 @@ public class Main extends Activity {
     if (!places.isEmpty()) small(getString(R.string.hold));
     LinearLayout x0 = row(); TextView h = tv(getString(R.string.picture), 18, DIM); h.setTypeface(semi); h.setPadding(0, dp(9), dp(12), 0); x0.addView(h); act(x0, "#auto", R.string.auto, this::auto); act(x0, "#manual", R.string.manual, this::manual); act(x0, "#undo", R.string.undo, () -> change(R.string.undone, "undo"));
     LinearLayout a = row(); ((LinearLayout.LayoutParams) a.getLayoutParams()).topMargin = dp(2); act(a, "#save", R.string.save, this::name); if (!places.isEmpty()) act(a, "#plan", R.string.plan, () -> plan(null)); if (!places.isEmpty()) act(a, "#detect", R.string.detect, this::start); act(a, "#watch", watching() ? R.string.ask_on : R.string.ask_off, this::toggle); act(a, "#more", R.string.more, this::more);
-    View f = focus == null ? null : root.findViewWithTag(focus); if (f == null) f = l.getChildCount() > 0 ? l.getChildAt(0) : a.getChildAt(0); f.requestFocus();
+    View f = focus == null ? null : root.findViewWithTag(focus); if (f == null) f = l.getChildCount() > 0 ? l.getChildAt(0) : a.getChildAt(0); Extra.corner(this); f.requestFocus();
   }
   LinearLayout column(LinearLayout cols, int head, int weight) {
     LinearLayout c = new LinearLayout(this); c.setOrientation(LinearLayout.VERTICAL); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, weight); if (cols.getChildCount() > 0) p.leftMargin = dp(36); cols.addView(c, p);
@@ -153,12 +153,6 @@ public class Main extends Activity {
   void apply(String[] p) { String f = focused(); gen++; tool(false, o -> load(() -> { show(getString(R.string.restored), getString(R.string.learns), f); tool(false, w -> { }, "learn", p[0], "--later"); kept(); if (!p[5].isEmpty()) { for (String[] s : speakers) if (s[0].equals(p[5]) && s[2].equals("1")) return; sound(p[5], null); } }), "apply", p[0]); }
   /** A restored picture that is left alone for ten seconds counts as a success. Then the version's own extra may show, once. */
   void kept() { if (prefs(this).getBoolean("thanked", false)) return; final int g = gen; touched = false; getWindow().getDecorView().postDelayed(() -> { if (g == gen && home && !touched && !isDestroyed() && hasWindowFocus()) Extra.kept(this); }, 10000); }
-  void support(int t, int h, int code, String url) {
-    gen++; home = false; blank(); title(getString(t)); LinearLayout cols = new LinearLayout(this); LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, 0, 1); cp.topMargin = dp(16); root.addView(cols, cp);
-    TextView x = tv(getString(h), 20, FG); x.setLineSpacing(0, 1.15f); LinearLayout.LayoutParams xp = new LinearLayout.LayoutParams(0, -2, 1); xp.rightMargin = dp(56); cols.addView(x, xp);
-    ImageView q = new ImageView(this); q.setImageResource(code); q.setContentDescription(url); cols.addView(q, new LinearLayout.LayoutParams(dp(290), dp(290)));
-    LinearLayout a = row(); act(a, "#back", R.string.done, this::start); a.getChildAt(0).requestFocus();
-  }
   void change(int msg, String... c) { String f = focused(); gen++; tool(false, o -> load(() -> show(getString(msg), "", f)), c); }
   void toggle() { boolean on = !watching(); prefs(this).edit().putBoolean("watch", on).apply(); gen++; tool(false, o -> show(getString(on ? R.string.ask_t1 : R.string.ask_t0), "", "#watch"), "watch", on ? "on" : "off"); }
   void ask(String[] p) { gen++; home = false; blank(); title(p[1]); text(getString(R.string.again_h)); LinearLayout a = row(); a.addView(pill(getString(R.string.cancel), null, this::start)); a.addView(pill(getString(R.string.put), null, () -> plan(p))); a.addView(pill(getString(R.string.again), null, () -> store(p[0], p[1], true))); a.addView(pill(getString(R.string.delete), null, () -> change(R.string.deleted, "delete", p[0]))); a.getChildAt(0).requestFocus(); }

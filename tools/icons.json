@@ -1,0 +1,20 @@
+[
+{"id": "bed", "en": "Bed", "de": "Bett", "match": "bett|schlaf|bed|sleep", "path": "M6 9h5v16h27a4 4 0 0 1 4 4v11h-5v-5H11v5H6zM14 15h9a3 3 0 0 1 3 3v4H14z"},
+{"id": "nightstand", "en": "Nightstand", "de": "Nachttisch", "match": "nacht?tisch|nightstand|bedside", "path": "M17 6h14l5 14H12zM22 20h4v7h-4zM8 27h32v5h-3v10H11V32H8zM20 35.5v3h8v-3z"},
+{"id": "sofa", "en": "Living room", "de": "Wohnzimmer", "match": "wohn|sofa|couch|living|lounge", "path": "M15 9h18a4 4 0 0 1 4 4v8.2a7 7 0 0 0-5 6.8v1H16v-1a7 7 0 0 0-5-6.8V13a4 4 0 0 1 4-4zM5 28a4 4 0 0 1 8 0v4h22v-4a4 4 0 0 1 8 0v10h-4v3h-4v-3H13v3H9v-3H5z"},
+{"id": "kitchen", "en": "Kitchen", "de": "Küche", "match": "küche|kueche|koch|kitchen|cook", "path": "M21 8h6v5h11v5H10v-5h11zM10 21h28v15a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5zM4 22h4v6H4zM40 22h4v6h-4z"},
+{"id": "dining", "en": "Dining table", "de": "Esstisch", "match": "ess|dining|table", "path": "M22.5 5h3v5.2A10 10 0 0 1 34 20H14a10 10 0 0 1 8.500-9.800zM6 28h36v5H27v9h-6v-9H6z"},
+{"id": "desk", "en": "Desk", "de": "Arbeitszimmer", "match": "arbeit|büro|buero|schreib|desk|office|study", "path": "M9 7h30v20H27v5h16v5h-3v5h-4v-5H12v5H8v-5H5v-5h16v-5H9zM13 11v12h22V11z"},
+{"id": "kids", "en": "Kids’ room", "de": "Kinderzimmer", "match": "kind|kids|child|play", "path": "M7 13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z|M29 13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z|M9 26a15 15 0 1 0 30 0a15 15 0 1 0 -30 0zM16.3 23a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0zM27.3 23a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0zM18 31a6 4 0 0 0 12 0z"},
+{"id": "bath", "en": "Bathroom", "de": "Bad", "match": "bad|wanne|bath", "path": "M9 21V12a6 6 0 0 1 12 0v2h-4v-2a2 2 0 0 0-4 0v9zM6 23h36v5a11 11 0 0 1-7 10.200V42h-4v-3H17v3h-4v-3.800A11 11 0 0 1 6 28z"},
+{"id": "balcony", "en": "Balcony", "de": "Balkon", "match": "balkon|terrass|balcon|terrace|patio", "path": "M17 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM6 24h36v5h-3v13h-4V29h-5v13h-4V29h-4v13h-4V29h-5v13H9V29H6z"},
+{"id": "garden", "en": "Garden", "de": "Garten", "match": "garten|garden|draußen|outdoor|camp", "path": "M24 5a12 12 0 0 1 2.500 23.700V37H40v5H8v-5h13.500v-8.300A12 12 0 0 1 24 5z"},
+{"id": "ceiling", "en": "Ceiling", "de": "Decke", "match": "decke|ceiling", "path": "M6 6h36v5H6zM11 14h26l-8 16H19zM16 33h16v9H16zM21.8 37.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z"},
+{"id": "wall", "en": "Big wall", "de": "Große Wand", "match": "wand|leinwand|wall|screen", "path": "M5 7h38v25H5zM9 11v17l9-9 7 6 5-4 9 7V11zM5 37h38v5H5z|M28.2 16a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z"},
+{"id": "travel", "en": "Travelling", "de": "Unterwegs", "match": "reise|urlaub|hotel|travel|trip|unterwegs", "path": "M17 13V7h14v6h11v27H6V13zM21 13h6v-2h-6zM12 17v19h3V17zM33 17v19h3V17z"},
+{"id": "elsewhere", "en": "Somewhere else", "de": "Woanders", "match": "freund|eltern|friend|parents", "path": "M24 5a14 14 0 0 1 14 14c0 9-14 24-14 24S10 28 10 19A14 14 0 0 1 24 5zM19 19a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"},
+{"id": "day", "en": "Day", "de": "Tag", "match": "tag(?!e?buch)|day|hell", "path": "M15 24a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM21.500 4h5v7h-5zM21.500 37h5v7h-5zM4 21.500h7v5H4zM37 21.500h7v5h-7zM8 11.500L11.500 8l5 5-3.500 3.500zM36.500 8L40 11.500l-5 5-3.500-3.500zM8 36.500l5-5 3.500 3.500-5 5zM31.500 35l3.500-3.500 5 5-3.500 3.500z"},
+{"id": "night", "en": "Night", "de": "Nacht", "match": "nacht(?!t?isch)|night|dunkel", "path": "M28 5a19.500 19.500 0 1 0 15 27A16.500 16.500 0 0 1 28 5z"},
+{"id": "film", "en": "Film night", "de": "Filmabend", "match": "film|kino|cinema|movie|serie", "path": "M6 20h36v21H6zM6 12.200L40 5l1.500 7-34 7.200zM14 10.500l-3 7.900 5-1.100 3-7.900zM26 8l-3 7.900 5-1.100 3-7.900z"},
+{"id": "game", "en": "Gaming", "de": "Spielen", "match": "spiel|zock|gam(e|ing)|konsole", "path": "M14 13h20a10 10 0 0 1 10 10v7a7 7 0 0 1-12.700 4L30 32H18l-1.300 2A7 7 0 0 1 4 30v-7a10 10 0 0 1 10-10zM13 18v3h-3v3h3v3h3v-3h3v-3h-3v-3zM30 22.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"}
+]

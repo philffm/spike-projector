@@ -6,6 +6,7 @@ final class Extra {
   static final int LABEL = R.string.rate;
   /** The button opens the store page: the dialog must not hang on a button, because it may stay away. */
   static void open(Main m) { m.open(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + m.getPackageName())).setPackage("com.android.vending")); }
+  static void corner(Main m) { }
   static void kept(Main m) {
     try {
       ReviewManager r = ReviewManagerFactory.create(m);

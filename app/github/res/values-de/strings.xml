@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="support">Spike unterstützen</string>
-  <string name="fits_t">Das Bild passt</string>
-  <string name="support_h">Spike ist kostenlos. Wenn es dir Zeit spart, kannst du es mit einem Betrag deiner Wahl unterstützen.\n\nScanne den Code mit dem Handy. Bezahlt wird über byphil.eu bei Stripe.\n\nSpike fragt nicht noch einmal. Du findest diese Seite unter „Mehr“.</string>
+  <string name="support_t">Spike ist kostenlos. Du kannst es unterstützen.</string>
+  <string name="support_h">Scanne den Code mit dem Handy und wähle einen beliebigen Betrag. Bezahlt wird über byphil.eu bei Stripe.</string>
+  <string name="pay_h">Schon bezahlt? Gib deine Zahlungs-ID ein, dann verschwindet support.byphil aus der Ecke.</string>
+  <string name="pay_hint">Zahlungs-ID</string>
+  <string name="pay_bad">Das sieht nicht nach einer Zahlungs-ID aus. Sie hat mindestens 6 Buchstaben oder Ziffern.</string>
+  <string name="hide">Ausblenden</string>
+  <string name="hidden_t">Danke dir</string>
+  <string name="hidden_h">support.byphil ist ausgeblendet. Unter „Mehr“ holst du es zurück.</string>
+  <string name="paid_h">support.byphil ist in der Ecke ausgeblendet.</string>
+  <string name="show_again">Wieder anzeigen</string>
 </resources>
