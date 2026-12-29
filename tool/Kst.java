@@ -1,4 +1,4 @@
-import java.io.*; import java.lang.reflect.*; import java.nio.file.*; import java.util.*; import java.util.regex.*;
+import eu.byphil.spike.Icons; import java.io.*; import java.lang.reflect.*; import java.nio.file.*; import java.util.*; import java.util.regex.*;
 import org.json.*;
 /** Spike's preset tool. Runs with ADB shell rights through app_process; Projector holds what differs between brands. */
 public class Kst {
@@ -114,11 +114,12 @@ public class Kst {
   static void akShow() throws Exception { System.out.println("auto-keystone " + Projector.get().autoState()); }
   static final int COLORS = 6;
   static int color(String id, JSONObject p) { return p.optInt("color", Math.floorMod(id.hashCode(), COLORS)); }
-  /** meta <id> color=0..5 | plan=x,y,dir | plan=none | tilt=now (only while this preset is the active picture) */
+  /** meta <id> color=0..5 | icon=<one of Icons.ID> | plan=x,y,dir | plan=none | tilt=now (only while this preset is the active picture) */
   static void meta(String i, String[] a) throws Exception {
     JSONObject p = presets().get(i); if (p == null) throw new IllegalArgumentException("no preset " + i);
     for (int n = 2; n < a.length; n++) {
       if (a[n].matches("color=[0-5]")) p.put("color", a[n].charAt(6) - '0');
+      else if (a[n].startsWith("icon=") && Icons.known(a[n].substring(5))) p.put("icon", a[n].substring(5));
       else if (a[n].matches("sound=(builtin|" + MAC + ")")) p.put("sound", a[n].substring(6));
       else if (a[n].equals("plan=none")) p.remove("plan");
       else if (a[n].matches("plan=([0-9]|1[0-9]|2[0-4]),([0-9]|1[0-4]),([0-9]{1,2}|[12][0-9]{2}|3[0-5][0-9])")) p.put("plan", a[n].substring(5));
@@ -239,7 +240,7 @@ public class Kst {
       switch (c) {
         case "status": System.out.println("corners " + Arrays.toString(corners())); System.out.println("speaker " + speaker()); System.out.println("tilt " + Arrays.toString(tilt())); akShow(); break;
         case "list": for (Map.Entry<String, JSONObject> e : presets().entrySet()) System.out.println(e.getKey() + "  " + e.getValue().getString("name")); break;
-        case "rows": { int[] k = corners(); for (Map.Entry<String, JSONObject> e : presets().entrySet()) System.out.println(e.getKey() + "\t" + e.getValue().getString("name").replaceAll("\\s+", " ") + "\t" + (Arrays.equals(k, ints(e.getValue().getJSONArray("corners"))) ? 1 : 0) + "\t" + color(e.getKey(), e.getValue()) + "\t" + e.getValue().optString("plan", "") + "\t" + e.getValue().optString("sound", "")); break; }
+        case "rows": { int[] k = corners(); for (Map.Entry<String, JSONObject> e : presets().entrySet()) System.out.println(e.getKey() + "\t" + e.getValue().getString("name").replaceAll("\\s+", " ") + "\t" + (Arrays.equals(k, ints(e.getValue().getJSONArray("corners"))) ? 1 : 0) + "\t" + color(e.getKey(), e.getValue()) + "\t" + e.getValue().optString("plan", "") + "\t" + e.getValue().optString("sound", "") + "\t" + e.getValue().optString("icon", "")); break; }
         case "meta": meta(id(a[1]), a); break;
         case "watch": watch(a[1]); break;
         case "correct": correct(a[1]); break;
@@ -256,7 +257,7 @@ public class Kst {
           double[] t = tilt(); if (t != null) { JSONArray ta = new JSONArray(); for (double v : t) ta.put(Math.round(v * 10) / 10.0); j.put("tilt", ta); }
           if (Files.exists(f)) Files.copy(f, DIR.resolve(i + ".json.bak"), StandardCopyOption.REPLACE_EXISTING);
           Map<String, JSONObject> had = presets(); JSONObject old = had.remove(i);
-          if (old != null) { j.put("color", color(i, old)); if (old.has("plan")) j.put("plan", old.getString("plan")); if (old.has("sound")) j.put("sound", old.getString("sound")); }
+          if (old != null) { j.put("color", color(i, old)); if (old.has("plan")) j.put("plan", old.getString("plan")); if (old.has("sound")) j.put("sound", old.getString("sound")); if (old.has("icon")) j.put("icon", old.getString("icon")); }
           else { int c0 = 0; Set<Integer> used = new HashSet<>(); for (Map.Entry<String, JSONObject> e : had.entrySet()) used.add(color(e.getKey(), e.getValue())); while (c0 < COLORS - 1 && used.contains(c0)) c0++; j.put("color", c0); }
           put(i, j); Files.deleteIfExists(DIR.resolve(i + ".seen")); System.out.println("saved " + i + " " + Arrays.toString(k)); break; }
         case "apply": { JSONObject p = presets().get(id(a[1])); if (p == null) throw new IllegalArgumentException("no preset " + a[1]); change(ints(p.getJSONArray("corners"))); break; }
@@ -264,7 +265,7 @@ public class Kst {
         case "detect": { List<String> o = Arrays.asList(a); detect(o.contains("--apply"), o.contains("--moved")); break; }
         case "learn": id(a[1]); if (a.length > 2 && a[2].equals("--later")) { new ProcessBuilder("sh", "-c", "setsid app_process / Kst learn " + a[1] + " </dev/null >/dev/null 2>&1 &").start().waitFor(); System.out.println("learning later"); } else learn(a[1]); break;
         case "ak": if (a.length > 1) { if (!a[1].matches("on|off")) throw new IllegalArgumentException("ak on|off"); boolean on = a[1].equals("on"); Projector.get().autoSwitch(on); Thread.sleep(500); } akShow(); break;
-        default: throw new IllegalArgumentException("status | list | save <id> <name> [--replace] | apply <id> | delete <id> | meta <id> color=N plan=x,y,dir tilt=now | watch on/off/status | speakers | reset | correct auto/manual | sound builtin/<address> [place] | rows | undo | detect [--apply] [--moved] | learn <id> [--later] | ak [on|off]");
+        default: throw new IllegalArgumentException("status | list | save <id> <name> [--replace] | apply <id> | delete <id> | meta <id> color=N icon=NAME plan=x,y,dir tilt=now | watch on/off/status | speakers | reset | correct auto/manual | sound builtin/<address> [place] | rows | undo | detect [--apply] [--moved] | learn <id> [--later] | ak [on|off]");
       }
     } catch (Throwable t) { if (t instanceof InvocationTargetException) t = t.getCause(); System.out.println("ERROR " + t); rc = 1; }
     System.out.flush(); Runtime.getRuntime().halt(rc);

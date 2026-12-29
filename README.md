@@ -5,6 +5,7 @@
 - Restores the four picture corners and the Bluetooth speaker of a place
 - Suggests the place from Wi-Fi strength and tilt, and learns from what you confirm
 - Asks where it is after the projector has moved
+- Shows every place with its own colour and one of 18 icons, suggested from the name
 - Automatic and manual correction, with undo; an optional floor plan
 - No account, no ads, no analytics. Places stay on the projector
 

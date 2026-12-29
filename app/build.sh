@@ -26,7 +26,7 @@ P
 fi
 "$BT/aapt2" compile --dir res -o "$O/res.zip"; "$BT/aapt2" compile --dir "$V/res" -o "$O/v.zip"
 "$BT/aapt2" link -I "$AJ" -A assets $([ -d "$V/assets" ] && echo "-A $V/assets") --manifest "$O/AndroidManifest.xml" --java "$O/gen" -o "$O/a.apk" "$O/res.zip" "$O/v.zip" ${RES[@]+"${RES[@]}"}
-javac --release 17 -Xlint:-options -cp "$AJ" -d "$O/kst" ../tool/*.java; "$BT/d8" --min-api 30 --lib "$AJ" --output ../tool/kst.jar "$O"/kst/*.class
+javac --release 17 -Xlint:-options -cp "$AJ" -d "$O/kst" ../tool/*.java; "$BT/d8" --min-api 30 --lib "$AJ" --output ../tool/kst.jar $(find "$O/kst" -name '*.class')
 javac --release 17 -Xlint:-options -cp "$CP" -d "$O/cls" $(find src "$V/src" "$O/gen" -name '*.java') ../tool/*.java
 "$BT/d8" --release --min-api 30 --lib "$AJ" --output "$O/dex" $(find "$O/cls" -name '*.class') ${LIBS[@]+"${LIBS[@]}"} 2> "$O/d8.log" || { cat "$O/d8.log"; exit 1; }
 (cd "$O/dex" && zip -q ../a.apk classes*.dex); "$BT/zipalign" -f 4 "$O/a.apk" "$O/b.apk"

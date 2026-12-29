@@ -28,7 +28,7 @@ public class Main extends Activity {
   static String q(String s) { return "'" + s.replace("'", "'\\''") + "'"; }
   String cmd(String... a) { return cmd(this, a); }
   static String cmd(android.content.Context c, String... a) { StringBuilder s = new StringBuilder("CLASSPATH=" + q(c.getPackageCodePath()) + ":/system_ext/framework/com.xgimi.api.jar app_process / Kst"); for (String x : a) s.append(' ').append(q(x)); return s.toString(); }
-  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|setup|more|wipe|ask|noask|extra|kept. Sample data only; never touches the projector. */
+  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|options|icon|setup|more|wipe|ask|noask|extra|kept. Sample data only; never touches the projector. */
   String demo;
   static String sample(String... a) {
     switch (a[0]) {
@@ -39,8 +39,8 @@ public class Main extends Activity {
     }
   }
   void demo() {
-    getWindow().setDecorFitsSystemWindows(false); getWindow().getInsetsController().hide(WindowInsets.Type.systemBars()); gen++; for (String l : sample("rows").split("\n")) places.add(l.split("\t", -1)); for (String l : sample("speakers").split("\n")) speakers.add(l.split("\t", -1));
-    if (demo.equals("setup")) setup(true); else if (demo.equals("ask")) waiting(false); else if (demo.equals("extra")) Extra.open(this); else if (demo.equals("kept")) apply(places.get(1)); else if (demo.equals("noask")) waiting(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
+    getWindow().setDecorFitsSystemWindows(false); getWindow().getInsetsController().hide(WindowInsets.Type.systemBars()); gen++; for (String l : sample("rows").split("\n")) places.add(Arrays.copyOf((l + "\t").split("\t", -1), 7)); for (String l : sample("speakers").split("\n")) speakers.add(l.split("\t", -1));
+    if (demo.equals("setup")) setup(true); else if (demo.equals("ask")) waiting(false); else if (demo.equals("extra")) Extra.open(this); else if (demo.equals("kept")) apply(places.get(1)); else if (demo.equals("noask")) waiting(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("options")) ask(places.get(1)); else if (demo.equals("icon")) icons(places.get(1)); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
     else if (demo.equals("moved")) { places.get(1)[2] = "0"; show(getString(R.string.moved), getString(R.string.unsure, "Living room"), "living"); } else show(getString(R.string.like, "Living room").replace("\n", " "), getString(R.string.restored), "living");
   }
   /** Runs the preset tool. Results of an older screen are dropped. */
@@ -60,7 +60,7 @@ public class Main extends Activity {
 
   // ---- screens ----
   void start() { gen++; guess = null; touched = false; moved = getIntent().getBooleanExtra("moved", false); getIntent().removeExtra("moved"); String q = question = getString(moved ? R.string.moved : R.string.where); blank(); title(getString(R.string.connecting)); home = true; load(() -> { tool(false, w -> { }, "watch", watching() ? "on" : "off"); loadSounds(null); show(q, getString(R.string.looking), null); if (!places.isEmpty()) detect(); else show(getString(R.string.where), getString(R.string.none), null); }); }
-  void load(Runnable then) { tool(false, o -> { places.clear(); for (String l : o.split("\n")) { String[] p = l.split("\t", -1); if (p.length >= 4) { String[] f = Arrays.copyOf(p, 6); for (int i = 0; i < 6; i++) if (f[i] == null) f[i] = ""; places.add(f); } } then.run(); }, "rows"); }
+  void load(Runnable then) { tool(false, o -> { places.clear(); for (String l : o.split("\n")) { String[] p = l.split("\t", -1); if (p.length >= 4) { String[] f = Arrays.copyOf(p, 7); for (int i = 0; i < 7; i++) if (f[i] == null) f[i] = ""; places.add(f); } } then.run(); }, "rows"); }
   void approve() { page(getString(R.string.approve_t), getString(R.string.approve), R.string.ask, this::ask); }
   /** Android shows its own message on top of this screen. If it doesn't come up, or is closed unanswered, the screen says what to do. */
   void ask() {
@@ -110,6 +110,7 @@ public class Main extends Activity {
   }
   String tiltNote(String[] r, boolean on) { double d = -1; try { d = Double.parseDouble(r[2]); } catch (RuntimeException e) { } return d > 1 ? getString(R.string.tilted, d) : on ? getString(R.string.restored) : getString(R.string.okhint, tape(r[1])); }
   String tape(String id) { for (String[] p : places) if (p[0].equals(id)) return getString(TAPE_NAME[col(p)]); return ""; }
+  static String icon(String[] p) { return Icons.known(p[6]) ? p[6] : Icons.guess(p[1]); }
   static int col(String[] p) { return Integer.parseInt(p[3]); }
   String name(String id) { for (String[] p : places) if (p[0].equals(id)) return p[1]; return id; }
   String focused() { View f = getCurrentFocus(); return f == null ? null : (String) f.getTag(); }
@@ -155,7 +156,21 @@ public class Main extends Activity {
   void kept() { if (prefs(this).getBoolean("thanked", false)) return; final int g = gen; touched = false; getWindow().getDecorView().postDelayed(() -> { if (g == gen && home && !touched && !isDestroyed() && hasWindowFocus()) Extra.kept(this); }, 10000); }
   void change(int msg, String... c) { String f = focused(); gen++; tool(false, o -> load(() -> show(getString(msg), "", f)), c); }
   void toggle() { boolean on = !watching(); prefs(this).edit().putBoolean("watch", on).apply(); gen++; tool(false, o -> show(getString(on ? R.string.ask_t1 : R.string.ask_t0), "", "#watch"), "watch", on ? "on" : "off"); }
-  void ask(String[] p) { gen++; home = false; blank(); title(p[1]); text(getString(R.string.again_h)); LinearLayout a = row(); a.addView(pill(getString(R.string.cancel), null, this::start)); a.addView(pill(getString(R.string.put), null, () -> plan(p))); a.addView(pill(getString(R.string.again), null, () -> store(p[0], p[1], true))); a.addView(pill(getString(R.string.delete), null, () -> change(R.string.deleted, "delete", p[0]))); a.getChildAt(0).requestFocus(); }
+  void ask(String[] p) { gen++; home = false; blank(); title(p[1]); text(getString(R.string.again_h)); LinearLayout a = row(); a.addView(pill(getString(R.string.cancel), null, this::start)); a.addView(pill(getString(R.string.icon), null, () -> icons(p))); a.addView(pill(getString(R.string.put), null, () -> plan(p))); a.addView(pill(getString(R.string.again), null, () -> store(p[0], p[1], true))); a.addView(pill(getString(R.string.delete), null, () -> change(R.string.deleted, "delete", p[0]))); a.getChildAt(0).requestFocus(); }
+  /** All icons on this place's tape; the one in use is selected. */
+  void icons(String[] p) {
+    gen++; home = false; blank(); title(p[1]); text(getString(R.string.icon_h)); LinearLayout line = null; View now = null; final TextView label = sub;
+    for (int i = 0; i < Icons.ID.length; i++) {
+      if (i % 6 == 0) { line = new LinearLayout(this); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2); lp.topMargin = dp(i == 0 ? 20 : 8); root.addView(line, lp); }
+      String id = Icons.ID[i]; int n = Tape.name(this, id); FrameLayout f = new FrameLayout(this); f.setFocusable(true); f.setClickable(true); f.setDefaultFocusHighlightEnabled(false); f.setPadding(dp(6), dp(6), dp(6), dp(6)); f.setContentDescription(getString(n));
+      GradientDrawable on = new GradientDrawable(); on.setStroke(dp(4), FG); StateListDrawable bg = new StateListDrawable(); bg.addState(new int[]{android.R.attr.state_focused}, on); bg.addState(new int[]{}, new ColorDrawable(0)); f.setBackground(bg);
+      View t = new View(this); t.setBackground(new Tape(this, id, TAPE[col(p)])); f.addView(t, new FrameLayout.LayoutParams(dp(74), dp(74)));
+      f.setOnFocusChangeListener((v, has) -> { if (has) label.setText(n); });
+      f.setOnClickListener(v -> { gen++; tool(false, o -> load(() -> show(getString(R.string.icon_ok), p[1], p[0])), "meta", p[0], "icon=" + id); });
+      LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-2, -2); fp.rightMargin = dp(10); line.addView(f, fp); if (id.equals(icon(p))) now = f;
+    }
+    if (now != null) now.requestFocus();
+  }
   void plan(String[] edit) {
     gen++; home = false; blank(); title(edit == null ? getString(R.string.plan) : edit[1]); text(getString(edit == null ? R.string.plan_h : R.string.move_h));
     PlanView v = new PlanView(this, places, edit, semi, new PlanView.Pick() {
@@ -190,9 +205,9 @@ public class Main extends Activity {
   /** A place row: its strip of tape, which fills the row when focused. */
   View place(String[] p) {
     int c = TAPE[col(p)]; LinearLayout l = new LinearLayout(this); l.setGravity(Gravity.CENTER_VERTICAL); l.setFocusable(true); l.setClickable(true); l.setDefaultFocusHighlightEnabled(false); l.setPadding(0, 0, dp(20), 0); l.setMinimumHeight(dp(58));
-    String end = p[2].equals("1") ? getString(R.string.here) : ""; l.setContentDescription(p[1] + ", " + getString(TAPE_NAME[col(p)]) + (end.isEmpty() ? "" : ", " + end));
+    String end = p[2].equals("1") ? getString(R.string.here) : ""; l.setContentDescription(p[1] + ", " + getString(Tape.name(this, icon(p))) + ", " + getString(TAPE_NAME[col(p)]) + (end.isEmpty() ? "" : ", " + end));
     StateListDrawable bg = new StateListDrawable(); bg.addState(new int[]{android.R.attr.state_focused}, new ColorDrawable(c)); bg.addState(new int[]{}, new ColorDrawable(0)); l.setBackground(bg);
-    View strip = new View(this); strip.setBackgroundColor(c); LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(dp(44), dp(42)); sp.rightMargin = dp(18); l.addView(strip, sp);
+    View strip = new View(this); strip.setBackground(new Tape(this, icon(p), c)); LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(dp(54), dp(54)); sp.rightMargin = dp(16); l.addView(strip, sp);
     TextView t = tv(p[1], 28, FG); t.setTypeface(semi); l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); TextView x = tv(end, 18, FG); l.addView(x);
     l.setOnClickListener(v -> apply(p)); return l;
   }

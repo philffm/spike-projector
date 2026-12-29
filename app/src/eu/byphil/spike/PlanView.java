@@ -1,6 +1,6 @@
 package eu.byphil.spike;
 import android.content.Context; import android.graphics.*; import android.view.*; import java.util.*;
-/** Optional room sketch: each place is a tape mark with a beam showing where the projector points. */
+/** Optional room sketch: each place is a tape mark with its icon and a beam showing where the projector points. */
 final class PlanView extends View {
   interface Pick { void apply(String[] p); void turning(); void placed(String[] p, String at); }
   static final int W = 24, H = 14;
@@ -37,7 +37,8 @@ final class PlanView extends View {
   void mark(Canvas c, String[] q, float cx, float cy, int a, float u, boolean strong) {
     int col = Main.TAPE[Main.col(q)]; c.save(); c.translate(cx, cy); c.rotate(a); p.setStyle(Paint.Style.FILL);
     Path b = new Path(); b.moveTo(0, 0); b.lineTo(-3.2f * u, -8 * u); b.lineTo(3.2f * u, -8 * u); b.close(); p.setColor(col); p.setAlpha(strong ? 150 : 50); c.drawPath(b, p); p.setAlpha(255);
-    float r = .8f * u, l = .5f * u; p.setStyle(Paint.Style.STROKE); p.setStrokeWidth((strong ? 5 : 3) * d); p.setColor(col); for (int i = 0; i < 4; i++) { c.drawLine(-r, -r, -r + l, -r, p); c.drawLine(-r, -r, -r, -r + l, p); c.rotate(90); }
-    p.setStyle(Paint.Style.FILL); p.setColor(Main.FG); c.drawRect(-.42f * u, -.42f * u, .42f * u, .42f * u, p); c.restore();
+c.restore();
+    int r = Math.round((strong ? 1.15f : .95f) * u), x = Math.round(cx), y = Math.round(cy); if (strong) { p.setStyle(Paint.Style.FILL); p.setColor(Main.FG); float o = r + 3 * d; c.drawRect(x - o, y - o, x + o, y + o, p); }
+    Tape t = new Tape(getContext(), Main.icon(q), col); t.setBounds(x - r, y - r, x + r, y + r); t.draw(c);
   }
 }

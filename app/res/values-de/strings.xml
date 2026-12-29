@@ -97,4 +97,7 @@
   <string name="wiped_h">Du kannst Spike jetzt deinstallieren oder neu anfangen.</string>
   <string name="begin">Neu anfangen</string>
   <string name="done">Fertig</string>
+  <string name="icon">Icon</string>
+  <string name="icon_h">Wähle mit den Pfeilen ein Icon und drücke OK.</string>
+  <string name="icon_ok">Icon gespeichert</string>
 </resources>

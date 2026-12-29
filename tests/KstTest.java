@@ -1,4 +1,4 @@
-import java.util.*;
+import eu.byphil.spike.Icons; import java.util.*;
 /** Plain Java checks of the logic that needs no projector. Run with tests/run.sh. */
 public class KstTest {
   static int n; static void ok(boolean b, String what) { if (!b) throw new AssertionError(what); n++; }
@@ -14,6 +14,9 @@ public class KstTest {
     ok(bad(() -> Kst.plausible(new int[]{0, 0, 1919, 0})), "four values");
     ok(Kst.id("living-room").equals("living-room"), "id"); ok(bad(() -> Kst.id("../x")), "id must not leave the folder");
     double[][] b = {{1, 0, 0}, {2, 0, 0}, {3, 0, 0}, {4, 0, 0}}; ok(Kst.mean(b, 4, 0, 2)[0] == 3.5, "newest two"); ok(Kst.mean(b, 4, 2, 4)[0] == 1.5, "older two");
+    String[][] names = {{"Nachttisch große Wand", "nightstand"}, {"Bett", "bed"}, {"Bedside table", "nightstand"}, {"Wohnzimmer / Tag", "sofa"}, {"KÜCHE", "kitchen"}, {"Nacht", "night"}, {"Esstisch", "dining"}, {"Bedroom / Ceiling", "bed"}, {"Tagebuch", "elsewhere"}, {"", "elsewhere"}};
+    for (String[] x : names) ok(Icons.guess(x[0]).equals(x[1]), x[0] + " -> " + Icons.guess(x[0]));
+    ok(Icons.known("sofa") && !Icons.known("../x"), "known icons only");
     System.out.println(n + " checks passed");
   }
 }

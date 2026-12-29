@@ -97,4 +97,7 @@
   <string name="wiped_h">You can uninstall Spike now, or start again.</string>
   <string name="begin">Start again</string>
   <string name="done">Done</string>
+  <string name="icon">Icon</string>
+  <string name="icon_h">Choose an icon with the arrows, then press OK.</string>
+  <string name="icon_ok">Icon saved</string>
 </resources>
