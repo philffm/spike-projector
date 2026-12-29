@@ -1,3 +1,6 @@
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 :root{--c:#c9d8f4;--paper:#ece8df;--ink:#17181a;--blue:#6fa0ff;--yellow:#f2c230}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -30,3 +33,5 @@ ol{margin:28px 0 0;padding:0;list-style:none;border-top:2px solid}ol li{display:
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .give{display:grid;gap:28px;align-items:center}.give>div{display:grid;gap:16px}.give .btn{display:inline-flex;align-items:center}.give img{width:200px;border:2px solid var(--ink)}
 @media(min-width:760px){.give{grid-template-columns:minmax(0,1fr) auto}}
+
+footer a{color:inherit}
