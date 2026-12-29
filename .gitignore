@@ -1,0 +1,13 @@
+# private: places, Wi-Fi identifiers, notes and the projector's address
+presets/
+baseline/
+plan/
+probe/
+.projector
+# built or secret
+*.apk
+*.jar
+*.jks
+*.idsig
+__pycache__/
+.DS_Store

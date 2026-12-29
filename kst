@@ -1,0 +1,20 @@
+#!/bin/bash
+# Spike from the Mac (address of the projector in .projector or KST_HOST): ./kst status | list | save <id> "<name>" [--replace] | apply <id> | undo | detect [--apply] | ak [on|off]
+cd "$(dirname "$0")" || exit 1
+# Own ADB server port and one fixed version, so other ADB tools cannot shut it down.
+export ANDROID_ADB_SERVER_PORT=5038
+SDK_ADB="$HOME/Library/Android/sdk/platform-tools"; [ -x "$SDK_ADB/adb" ] && PATH="$SDK_ADB:$PATH"
+is_projector() { [ "$(adb -s "$1" shell getprop ro.product.model </dev/null 2>/dev/null | tr -d '\r')" = G0035 ]; }
+DEV=""
+for d in "${KST_HOST:-$(cat .projector 2>/dev/null)}:5555" "Android.local:5555"; do
+  adb devices | grep -q "^$d[[:space:]]*device" || adb connect "$d" >/dev/null 2>&1
+  if is_projector "$d"; then DEV=$d; break; fi
+  if adb devices | grep -q "^$d[[:space:]]*unauthorized"; then echo "Bitte am Projektor das USB-Debugging bestätigen und 'Immer zulassen' ankreuzen, dann nochmal versuchen."; exit 1; fi
+done
+[ -n "$DEV" ] || { echo "Projektor nicht gefunden. Ist er an und im selben WLAN? Sonst: KST_HOST=<IP> ./kst status"; exit 1; }
+CMD="sh /data/local/tmp/kst/kst.sh"
+for a in "$@"; do CMD="$CMD '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"; done
+adb -s "$DEV" shell "$CMD" </dev/null; rc=$?
+# keep a copy of saved presets in the project
+[ "$1" = save ] && [ $rc = 0 ] && adb -s "$DEV" pull "/data/local/tmp/kst/presets/$2.json" presets/ >/dev/null && echo "Kopie: presets/$2.json"
+exit $rc
