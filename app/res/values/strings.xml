@@ -14,9 +14,13 @@
   <string name="undo">Undo</string>
   <string name="detect">Recognise</string>
   <string name="approve_t">One approval needed</string>
-  <string name="approve">Spike needs access to the projector\'s own debugging to change the picture corners. In the next message, choose \"Always allow\", then OK.</string>
+  <string name="approve">Spike needs your permission once to change the picture corners. Choose Ask now. Android then shows a message: tick \"Always allow from this computer\" and choose Allow. \"This computer\" is the projector itself.</string>
   <string name="ask">Ask now</string>
-  <string name="waiting">Waiting for your approval</string>
+  <string name="waiting">Allow it in Android\'s message</string>
+  <string name="waiting_h">1. Tick \"Always allow from this computer\".\n2. Choose Allow.\n\nSpike then continues by itself.</string>
+  <string name="none_t">Not allowed yet</string>
+  <string name="none_h">Did Android\'s message appear? If not, or if you closed it, choose Ask again.\n\nStill no message: restart the projector and open Spike again.</string>
+  <string name="ask_again">Ask again</string>
   <string name="off_t">Debugging is not reachable</string>
   <string name="retry">Try again</string>
   <string name="name_t">Name this place</string>
@@ -80,7 +84,7 @@
   <string name="s2">Switch on USB debugging</string>
   <string name="s2_h">You find it in the developer options. Only do this on a network you trust.</string>
   <string name="s3">Allow Spike</string>
-  <string name="s3_h">Come back here, choose Try again, then \"Always allow\" in the message.</string>
+  <string name="s3_h">Come back here, choose Try again, then tick \"Always allow\" in Android\'s message and choose Allow.</string>
   <string name="open_info">Device information</string>
   <string name="open_dev">Developer options</string>
   <string name="no_settings">This menu can\'t be opened from here. Please open it in the projector\'s settings.</string>

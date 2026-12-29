@@ -8,6 +8,7 @@ final class Adb {
   static final class Unreachable extends IOException { Unreachable(Throwable t) { super("adbd not reachable", t); } }
   private static final int CNXN = 0x4e584e43, AUTH = 0x48545541, OPEN = 0x4e45504f, OKAY = 0x59414b4f, CLSE = 0x45534c43, WRTE = 0x45545257;
   private static final byte[] SHA1 = {0x30,0x21,0x30,0x09,0x06,0x05,0x2b,0x0e,0x03,0x02,0x1a,0x05,0x00,0x04,0x14};
+  private volatile Socket asking;
   private final PrivateKey priv; private final RSAPublicKey pub;
   Adb(File dir) throws Exception {
     Path f = new File(dir, "adbkey").toPath(); KeyFactory kf = KeyFactory.getInstance("RSA");
@@ -15,6 +16,8 @@ final class Adb {
     priv = kf.generatePrivate(new PKCS8EncodedKeySpec(Files.readAllBytes(f))); RSAPrivateCrtKey c = (RSAPrivateCrtKey) priv;
     pub = (RSAPublicKey) kf.generatePublic(new RSAPublicKeySpec(c.getModulus(), c.getPublicExponent()));
   }
+  /** Drops a request that is still waiting for the approval, so that only one is open at a time. */
+  void cancel() { Socket s = asking; if (s != null) try { s.close(); } catch (IOException e) { } }
   /** ask=true may show the system approval dialog once and waits for the answer on the same connection. */
   String run(String cmd, boolean ask) throws Exception {
     try (Socket s = new Socket()) {
@@ -24,10 +27,10 @@ final class Adb {
       boolean signed = false;
       while (true) {
         Msg m = read(in);
-        if (m.cmd == CNXN) break;
+        if (m.cmd == CNXN) { if (asking == s) asking = null; break; }
         if (m.cmd != AUTH || m.a0 != 1) throw new IOException("unexpected reply from adbd");
         if (!signed) { signed = true; Signature g = Signature.getInstance("NONEwithRSA"); g.initSign(priv); g.update(SHA1); g.update(m.data); send(out, AUTH, 2, 0, g.sign()); }
-        else { if (!ask) throw new NeedsApproval(); ask = false; s.setSoTimeout(120000); send(out, AUTH, 3, 0, publicKey()); }
+        else { if (!ask) throw new NeedsApproval(); ask = false; asking = s; s.setSoTimeout(600000); send(out, AUTH, 3, 0, publicKey()); }
       }
       s.setSoTimeout(60000); send(out, OPEN, 1, 0, ("shell:" + cmd + "\0").getBytes("UTF-8"));
       ByteArrayOutputStream b = new ByteArrayOutputStream();

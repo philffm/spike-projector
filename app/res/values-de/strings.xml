@@ -14,9 +14,13 @@
   <string name="undo">Rückgängig</string>
   <string name="detect">Erkennen</string>
   <string name="approve_t">Einmal freigeben</string>
-  <string name="approve">Spike braucht Zugriff auf das Debugging des Projektors, um die Bildecken zu ändern. Wähle in der nächsten Meldung \"Immer zulassen\" und dann OK.</string>
+  <string name="approve">Spike braucht einmal deine Erlaubnis, um die Bildecken zu ändern. Wähle „Jetzt fragen“. Danach zeigt Android eine Meldung: Setze den Haken bei „Von diesem Computer immer zulassen“ und wähle „Zulassen“. Mit „diesem Computer“ ist der Projektor selbst gemeint.</string>
   <string name="ask">Jetzt fragen</string>
-  <string name="waiting">Warte auf deine Freigabe</string>
+  <string name="waiting">Erlaube es in der Android-Meldung</string>
+  <string name="waiting_h">1. Setze den Haken bei „Von diesem Computer immer zulassen“.\n2. Wähle „Zulassen“.\n\nDanach geht es von selbst weiter.</string>
+  <string name="none_t">Noch nicht erlaubt</string>
+  <string name="none_h">Ist die Android-Meldung erschienen? Falls nicht oder falls du sie geschlossen hast, wähle „Erneut fragen“.\n\nImmer noch keine Meldung: Starte den Projektor neu und öffne Spike wieder.</string>
+  <string name="ask_again">Erneut fragen</string>
   <string name="off_t">Debugging ist nicht erreichbar</string>
   <string name="retry">Erneut versuchen</string>
   <string name="name_t">Diesen Ort benennen</string>
@@ -80,7 +84,7 @@
   <string name="s2">USB-Debugging einschalten</string>
   <string name="s2_h">Du findest es in den Entwickleroptionen. Mach das nur in einem Netzwerk, dem du vertraust.</string>
   <string name="s3">Spike erlauben</string>
-  <string name="s3_h">Komm hierher zurück, wähle „Erneut versuchen“ und dann in der Meldung „Immer zulassen“.</string>
+  <string name="s3_h">Komm hierher zurück, wähle „Erneut versuchen“ und setze in der Android-Meldung den Haken bei „Immer zulassen“ und wähle „Zulassen“.</string>
   <string name="open_info">Geräteinformationen</string>
   <string name="open_dev">Entwickleroptionen</string>
   <string name="no_settings">Dieses Menü lässt sich von hier nicht öffnen. Öffne es bitte in den Einstellungen des Projektors.</string>

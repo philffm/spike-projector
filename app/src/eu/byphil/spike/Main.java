@@ -28,7 +28,7 @@ public class Main extends Activity {
   static String q(String s) { return "'" + s.replace("'", "'\\''") + "'"; }
   String cmd(String... a) { return cmd(this, a); }
   static String cmd(android.content.Context c, String... a) { StringBuilder s = new StringBuilder("CLASSPATH=" + q(c.getPackageCodePath()) + ":/system_ext/framework/com.xgimi.api.jar app_process / Kst"); for (String x : a) s.append(' ').append(q(x)); return s.toString(); }
-  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|setup|more|wipe. Sample data only; never touches the projector. */
+  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|setup|more|wipe|ask|noask. Sample data only; never touches the projector. */
   String demo;
   static String sample(String... a) {
     switch (a[0]) {
@@ -40,7 +40,7 @@ public class Main extends Activity {
   }
   void demo() {
     getWindow().setDecorFitsSystemWindows(false); getWindow().getInsetsController().hide(WindowInsets.Type.systemBars()); gen++; for (String l : sample("rows").split("\n")) places.add(l.split("\t", -1)); for (String l : sample("speakers").split("\n")) speakers.add(l.split("\t", -1));
-    if (demo.equals("setup")) setup(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
+    if (demo.equals("setup")) setup(true); else if (demo.equals("ask")) waiting(false); else if (demo.equals("noask")) waiting(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
     else if (demo.equals("moved")) { places.get(1)[2] = "0"; show(getString(R.string.moved), getString(R.string.unsure, "Living room"), "living"); } else show(getString(R.string.like, "Living room").replace("\n", " "), getString(R.string.restored), "living");
   }
   /** Runs the preset tool. Results of an older screen are dropped. */
@@ -61,7 +61,18 @@ public class Main extends Activity {
   // ---- screens ----
   void start() { gen++; guess = null; touched = false; moved = getIntent().getBooleanExtra("moved", false); getIntent().removeExtra("moved"); String q = question = getString(moved ? R.string.moved : R.string.where); blank(); title(getString(R.string.connecting)); home = true; load(() -> { tool(false, w -> { }, "watch", watching() ? "on" : "off"); loadSounds(null); show(q, getString(R.string.looking), null); if (!places.isEmpty()) detect(); else show(getString(R.string.where), getString(R.string.none), null); }); }
   void load(Runnable then) { tool(false, o -> { places.clear(); for (String l : o.split("\n")) { String[] p = l.split("\t", -1); if (p.length >= 4) { String[] f = Arrays.copyOf(p, 6); for (int i = 0; i < 6; i++) if (f[i] == null) f[i] = ""; places.add(f); } } then.run(); }, "rows"); }
-  void approve() { page(getString(R.string.approve_t), getString(R.string.approve), R.string.ask, () -> { gen++; blank(); title(getString(R.string.waiting)); tool(true, o -> start(), "rows"); }); }
+  void approve() { page(getString(R.string.approve_t), getString(R.string.approve), R.string.ask, this::ask); }
+  /** Android shows its own message on top of this screen. If it doesn't come up, or is closed unanswered, the screen says what to do. */
+  void ask() {
+    gen++; home = true; waiting(false);
+    if (demo != null) return;
+    final int g = gen; pool.execute(() -> { if (adb != null) adb.cancel(); runOnUiThread(() -> { if (g == gen) { tool(true, o -> start(), "rows"); getWindow().getDecorView().postDelayed(() -> missing(g), 6000); } }); });
+  }
+  void missing(int g) { if (g != gen || isDestroyed()) return; if (hasWindowFocus()) waiting(true); else getWindow().getDecorView().postDelayed(() -> missing(g), 2000); }
+  void waiting(boolean none) {
+    blank(); title(getString(none ? R.string.none_t : R.string.waiting)); text(getString(none ? R.string.none_h : R.string.waiting_h));
+    LinearLayout a = row(); ((LinearLayout.LayoutParams) a.getLayoutParams()).topMargin = dp(20); act(a, "#ask", R.string.ask_again, this::ask); if (none) act(a, "#dev", R.string.open_dev, () -> open(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)); a.getChildAt(0).requestFocus();
+  }
   /** The three switches a new user needs. off = debugging was not reachable just now. */
   void setup(boolean off) {
     gen++; home = off; blank(); title(getString(off ? R.string.off_t : R.string.setup)); text(getString(R.string.setup_h));
