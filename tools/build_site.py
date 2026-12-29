@@ -24,17 +24,17 @@ T = {
  setup='Einmal einrichten, in vier Schritten', setp='Du kannst Spike zuerst installieren. Um das Bild zu ändern, braucht die App USB-Debugging.', set=[('Entwickleroptionen freischalten', 'Öffne die Geräteinformationen des Projektors und drücke siebenmal OK auf der Build-Nummer.'), ('USB-Debugging einschalten', 'Du findest es im neuen Menü Entwickleroptionen. Mach das nur in einem Netzwerk, dem du vertraust.'), ('Spike öffnen und Zugriff erlauben', 'Wähle „Immer zulassen“, wenn der Projektor fragt.'), ('Ersten Ort speichern', 'Korrigiere das Bild, wähle „Ort speichern“ und gib einen Namen ein.')],
  limits='Gut zu wissen', lim=[('Der Platz zählt', 'Ein Preset passt, wenn der Projektor fast genauso steht wie beim Speichern.'), ('Zuerst XGIMI', 'Getestet mit dem G0035 und Android 14. Andere Marken kommen als Treiber dazu. Auf einem unbekannten Beamer ändert Spike nichts.'), ('Bleibt zu Hause', 'Deine Orte liegen auf dem Projektor. Kein Konto, keine Werbung, keine Analyse.')],
  don='Spike unterstützen', donp='Wenn dir Spike ein paar Runden durchs Trapez-Menü erspart, kannst du mit einem Betrag deiner Wahl etwas dazugeben. Bezahlt wird über byphil.eu bei Stripe.', donb='Betrag wählen', donu='https://byphil.eu/de/spenden?for=spike', donq='donate-qr-de.svg', dona='QR-Code für byphil.eu/de/spenden?for=spike', foot='Spike ist eine unabhängige App und steht in keiner Verbindung zu XGIMI.', sib='Vom Macher von Velin Ride')}
-COL = ['#ff6a4d', '#6fa0ff', '#f2c230']
-JS = '''{const $=i=>document.getElementById(i),R=ROOMS,C=['#ff6a4d','#6fa0ff','#f2c230'],goal=[[350,40],[860,40],[860,327],[350,327]],
+COL = ['#6fa0ff', '#ff6a4d', '#f2c230']
+JS = '''{const $=i=>document.getElementById(i),R=ROOMS,C=['#c9d8f4','#f3d5c6','#f1e1ab'],K=['#2f6be0','#ff6a4d','#e0a800'],goal=[[350,40],[860,40],[860,327],[350,327]],
 bad=[[[372,86],[884,18],[838,366],[336,300]],[[330,18],[842,74],[880,300],[372,362]],[[384,58],[850,30],[872,352],[322,322]]],X=[110,190,60];
 let i=0,q=bad[0],x=X[0],raf=0;const mix=(a,b,t)=>a+(b-a)*t;
 function draw(){const p=(u,v)=>[0,1].map(k=>((1-u)*(1-v)*q[0][k]+u*(1-v)*q[1][k]+u*v*q[2][k]+(1-u)*v*q[3][k]).toFixed(1)).join(),P=(a,f)=>`<polygon points="${a.map(z=>p(...z)).join(' ')}" fill="${f}"/>`,
 hill=(b,a,w,o)=>[...Array(25)].map((_,n)=>[n/24,b+a*Math.sin(n/24*w+o)]).concat([[1,1],[0,1]]),sun=[...Array(28)].map((_,n)=>[.68+.07*Math.cos(n*.2244),.36+.125*Math.sin(n*.2244)]);
-$('scene').innerHTML=`<rect x="-3000" y="520" width="7000" height="300" fill="#17181a"/><polygon points="${goal.join(' ')}" fill="#fff" opacity=".28"/><polygon points="${x+78},372 ${p(0,0)} ${p(1,0)} ${p(1,1)} ${p(0,1)}" fill="#fff" opacity=".22"/>
+$('scene').innerHTML=`<rect x="-3000" y="520" width="7000" height="300" fill="#17181a"/><polygon points="${goal.join(' ')}" fill="#fff" opacity=".45"/><polygon points="${x+78},372 ${p(0,0)} ${p(1,0)} ${p(1,1)} ${p(0,1)}" fill="#fff" opacity=".4"/>
 ${P([[0,0],[1,0],[1,1],[0,1]],'#ffe3c9')}${P(sun,'#ff6a4d')}${P(hill(.6,.07,7,.4),'#8fb4ff')}${P(hill(.75,.06,6,2.4),'#2f5fc4')}${P(hill(.88,.04,8,1),'#17181a')}
 <g transform="translate(${x} 0)"><path d="M-70 418H170V434H-70z" fill="#ece8df"/><path d="M-54 434H154V530H-54z" fill="#d9d3c6"/><path d="M-54 434H-14V530H-54z" fill="#bfb8a8"/><path d="M6 450H140V486H6z" fill="#ece8df"/><circle cx="73" cy="468" r="5" fill="#17181a"/>
 <rect x="8" y="336" width="92" height="80" rx="10" fill="#17181a"/><path d="M18 336h10v80H18a10 10 0 0 1-10-10v-60a10 10 0 0 1 10-10z" fill="#3a3c41"/><circle cx="74" cy="370" r="19" fill="#ece8df"/><circle cx="74" cy="370" r="12" fill="#17181a"/><circle cx="78" cy="366" r="4" fill="#ffe3c9"/>
-<path d="M-8 432V421H14M116 432V421H94" fill="none" stroke="#17181a" stroke-width="7"/></g>`}
+<path d="M-8 432V421H14M116 432V421H94" fill="none" stroke="${K[i]}" stroke-width="8"/></g>`}
 function go(to,nx){cancelAnimationFrame(raf);const a=q,x0=x,s=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:550;(function f(n){const t=Math.min(1,Math.max(0,(n-s)/d)),e=1-(1-t)**3;q=a.map((c,k)=>c.map((v,j)=>mix(v,to[k][j],e)));x=mix(x0,nx,e);draw();if(t<1)raf=requestAnimationFrame(f)})(s)}
 const say=(m)=>$('say').textContent=m.replace('%s',R[i]);
 $('move').onclick=()=>{i=(i+1)%3;document.documentElement.style.setProperty('--c',C[i]);go(bad[i],X[i]);say(CROOKED)};

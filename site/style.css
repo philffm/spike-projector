@@ -1,4 +1,4 @@
-:root{--c:#ff6a4d;--paper:#ece8df;--ink:#17181a;--blue:#6fa0ff;--yellow:#f2c230}
+:root{--c:#c9d8f4;--paper:#ece8df;--ink:#17181a;--blue:#6fa0ff;--yellow:#f2c230}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
