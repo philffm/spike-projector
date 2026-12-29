@@ -96,4 +96,5 @@
   <string name="wiped">Alles ist gelöscht</string>
   <string name="wiped_h">Du kannst Spike jetzt deinstallieren oder neu anfangen.</string>
   <string name="begin">Neu anfangen</string>
+  <string name="done">Fertig</string>
 </resources>

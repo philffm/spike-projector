@@ -28,7 +28,7 @@ public class Main extends Activity {
   static String q(String s) { return "'" + s.replace("'", "'\\''") + "'"; }
   String cmd(String... a) { return cmd(this, a); }
   static String cmd(android.content.Context c, String... a) { StringBuilder s = new StringBuilder("CLASSPATH=" + q(c.getPackageCodePath()) + ":/system_ext/framework/com.xgimi.api.jar app_process / Kst"); for (String x : a) s.append(' ').append(q(x)); return s.toString(); }
-  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|setup|more|wipe|ask|noask. Sample data only; never touches the projector. */
+  /** Store screenshots: am start ... --es demo home|moved|plan|place|fix|setup|more|wipe|ask|noask|extra|kept. Sample data only; never touches the projector. */
   String demo;
   static String sample(String... a) {
     switch (a[0]) {
@@ -40,7 +40,7 @@ public class Main extends Activity {
   }
   void demo() {
     getWindow().setDecorFitsSystemWindows(false); getWindow().getInsetsController().hide(WindowInsets.Type.systemBars()); gen++; for (String l : sample("rows").split("\n")) places.add(l.split("\t", -1)); for (String l : sample("speakers").split("\n")) speakers.add(l.split("\t", -1));
-    if (demo.equals("setup")) setup(true); else if (demo.equals("ask")) waiting(false); else if (demo.equals("noask")) waiting(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
+    if (demo.equals("setup")) setup(true); else if (demo.equals("ask")) waiting(false); else if (demo.equals("extra")) Extra.open(this); else if (demo.equals("kept")) apply(places.get(1)); else if (demo.equals("noask")) waiting(true); else if (demo.equals("more")) more(); else if (demo.equals("wipe")) wipe(); else if (demo.equals("plan")) plan(null); else if (demo.equals("place")) plan(places.get(1)); else if (demo.equals("fix")) { places.get(1)[2] = "0"; corrected(); }
     else if (demo.equals("moved")) { places.get(1)[2] = "0"; show(getString(R.string.moved), getString(R.string.unsure, "Living room"), "living"); } else show(getString(R.string.like, "Living room").replace("\n", " "), getString(R.string.restored), "living");
   }
   /** Runs the preset tool. Results of an older screen are dropped. */
@@ -85,10 +85,11 @@ public class Main extends Activity {
     }
     LinearLayout a = row(); act(a, "#info", R.string.open_info, () -> open(android.provider.Settings.ACTION_DEVICE_INFO_SETTINGS)); act(a, "#dev", R.string.open_dev, () -> open(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)); act(a, "#go", off ? R.string.retry : R.string.back, this::start); a.getChildAt(off ? 0 : 2).requestFocus();
   }
-  void open(String action) { try { startActivity(new android.content.Intent(action)); } catch (RuntimeException e) { if (sub != null) sub.setText(R.string.no_settings); } }
+  void open(String action) { open(new android.content.Intent(action)); }
+  void open(android.content.Intent i) { try { startActivity(i); } catch (RuntimeException e) { if (sub != null) sub.setText(R.string.no_settings); } }
   void more() {
     gen++; home = false; blank(); title(getString(R.string.more)); String v = ""; try { v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { } text(getString(R.string.more_h, v));
-    LinearLayout a = row(); act(a, "#setup", R.string.setup, () -> setup(false)); act(a, "#wipe", R.string.wipe, this::wipe); act(a, "#back", R.string.back, this::start); a.getChildAt(0).requestFocus();
+    LinearLayout a = row(); act(a, "#setup", R.string.setup, () -> setup(false)); act(a, "#extra", Extra.LABEL, () -> Extra.open(this)); act(a, "#wipe", R.string.wipe, this::wipe); act(a, "#back", R.string.back, this::start); a.getChildAt(0).requestFocus();
   }
   void wipe() {
     gen++; home = false; blank(); title(getString(R.string.wipe_t)); text(getString(R.string.wipe_h));
@@ -149,7 +150,15 @@ public class Main extends Activity {
     if (place != null) tool(false, d, "sound", to, place); else tool(false, d, "sound", to);
   }
   void act(LinearLayout a, String tag, int s, Runnable r) { View v = pill(getString(s), null, r); v.setTag(tag); a.addView(v); }
-  void apply(String[] p) { String f = focused(); gen++; tool(false, o -> load(() -> { show(getString(R.string.restored), getString(R.string.learns), f); tool(false, w -> { }, "learn", p[0], "--later"); if (!p[5].isEmpty()) { for (String[] s : speakers) if (s[0].equals(p[5]) && s[2].equals("1")) return; sound(p[5], null); } }), "apply", p[0]); }
+  void apply(String[] p) { String f = focused(); gen++; tool(false, o -> load(() -> { show(getString(R.string.restored), getString(R.string.learns), f); tool(false, w -> { }, "learn", p[0], "--later"); kept(); if (!p[5].isEmpty()) { for (String[] s : speakers) if (s[0].equals(p[5]) && s[2].equals("1")) return; sound(p[5], null); } }), "apply", p[0]); }
+  /** A restored picture that is left alone for ten seconds counts as a success. Then the version's own extra may show, once. */
+  void kept() { if (prefs(this).getBoolean("thanked", false)) return; final int g = gen; touched = false; getWindow().getDecorView().postDelayed(() -> { if (g == gen && home && !touched && !isDestroyed() && hasWindowFocus()) Extra.kept(this); }, 10000); }
+  void support(int t, int h, int code, String url) {
+    gen++; home = false; blank(); title(getString(t)); LinearLayout cols = new LinearLayout(this); LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, 0, 1); cp.topMargin = dp(16); root.addView(cols, cp);
+    TextView x = tv(getString(h), 20, FG); x.setLineSpacing(0, 1.15f); LinearLayout.LayoutParams xp = new LinearLayout.LayoutParams(0, -2, 1); xp.rightMargin = dp(56); cols.addView(x, xp);
+    ImageView q = new ImageView(this); q.setImageResource(code); q.setContentDescription(url); cols.addView(q, new LinearLayout.LayoutParams(dp(290), dp(290)));
+    LinearLayout a = row(); act(a, "#back", R.string.done, this::start); a.getChildAt(0).requestFocus();
+  }
   void change(int msg, String... c) { String f = focused(); gen++; tool(false, o -> load(() -> show(getString(msg), "", f)), c); }
   void toggle() { boolean on = !watching(); prefs(this).edit().putBoolean("watch", on).apply(); gen++; tool(false, o -> show(getString(on ? R.string.ask_t1 : R.string.ask_t0), "", "#watch"), "watch", on ? "on" : "off"); }
   void ask(String[] p) { gen++; home = false; blank(); title(p[1]); text(getString(R.string.again_h)); LinearLayout a = row(); a.addView(pill(getString(R.string.cancel), null, this::start)); a.addView(pill(getString(R.string.put), null, () -> plan(p))); a.addView(pill(getString(R.string.again), null, () -> store(p[0], p[1], true))); a.addView(pill(getString(R.string.delete), null, () -> change(R.string.deleted, "delete", p[0]))); a.getChildAt(0).requestFocus(); }

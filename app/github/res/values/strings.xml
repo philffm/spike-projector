@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="support">Support Spike</string>
+  <string name="fits_t">The picture fits</string>
+  <string name="support_h">Spike is free. If it saves you time, you can support it with any amount you like.\n\nScan the code with your phone. You pay at Stripe, through byphil.eu.\n\nYou will not be asked again. You find this page under More.</string>
+</resources>

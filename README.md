@@ -20,7 +20,7 @@ Works with XGIMI (tested: G0035, Android 14). Other brands can join through a dr
 
 | | |
 |---|---|
-| `app/` | the projector app; `app/build.sh` needs only the Android SDK |
+| `app/` | the projector app; `app/build.sh` needs only the Android SDK. `app/build.sh play` builds the Google Play version: Google's rating dialog instead of the donate page |
 | `tool/` | the preset tool, shared by the app, `./kst` and Home Assistant; `Projector.java` is the driver interface |
 | `tests/` | `tests/run.sh`, checks that need no projector |
 | `play/` | store text, privacy policy, declarations, graphics |

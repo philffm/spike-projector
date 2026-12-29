@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="support">Spike unterstützen</string>
+  <string name="fits_t">Das Bild passt</string>
+  <string name="support_h">Spike ist kostenlos. Wenn es dir Zeit spart, kannst du es mit einem Betrag deiner Wahl unterstützen.\n\nScanne den Code mit dem Handy. Bezahlt wird über byphil.eu bei Stripe.\n\nSpike fragt nicht noch einmal. Du findest diese Seite unter „Mehr“.</string>
+</resources>

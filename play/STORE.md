@@ -1,6 +1,6 @@
 # Google Play listing (draft)
 
-XGIMI is named only in the description, never in the title or icon. No donate link in the app or listing.
+XGIMI is named only in the description, never in the title or icon. No donate link in the Play version (`app/build.sh play`) or in the listing; it asks for a rating through Google's in-app review dialog instead.
 
 ## English
 

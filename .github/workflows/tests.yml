@@ -13,4 +13,7 @@ jobs:
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;35.0.0" > /dev/null
       - run: tests/run.sh
       - run: app/build.sh
+      - run: app/build.sh play
+      - name: no donate link in the Play version
+        run: "! unzip -p app/spike-play.apk classes.dex resources.arsc | strings | grep -iE 'donate|spenden|stripe'"
       - run: python3 tools/build_site.py && git diff --exit-code site
