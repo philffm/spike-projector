@@ -12,3 +12,4 @@ probe/
 __pycache__/
 .DS_Store
 app/libs/
+*.aab

@@ -100,4 +100,6 @@
   <string name="icon">Icon</string>
   <string name="icon_h">Choose an icon with the arrows, then press OK.</string>
   <string name="icon_ok">Icon saved</string>
+  <string name="demo">Look around with sample places</string>
+  <string name="demo_h">Demo with sample places. Nothing on the projector changes.</string>
 </resources>

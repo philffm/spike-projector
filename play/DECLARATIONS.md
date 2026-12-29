@@ -4,7 +4,7 @@
 Spike connects to the projector's own debugging service on 127.0.0.1:5555 with a key the user approves on screen, and calls a private vendor interface from there. Reviewers may refuse this. Explain it openly in the review notes.
 
 ## Review access
-Reviewers have no projector. The demo screens need a visible entry point before submission; today they open only with an intent extra (`--es demo home`).
+Reviewers have no projector. Without debugging the app opens on its setup or approval screen; "Look around with sample places" there opens a demo of every screen. Nothing needs a login.
 
 ## Data safety
 - Nothing is collected or shared by the developer.
@@ -13,4 +13,6 @@ Reviewers have no projector. The demo screens need a visible entry point before 
 - Deletion: More > Delete everything. Uninstalling alone keeps the saved places.
 
 ## Before submission
-App bundle, TV-only device setting, published privacy policy, a test on a second projector.
+`app/build.sh play` builds the TV-only bundle `app/spike-play.aab`. Privacy policy: https://philffm.github.io/spike-projector/privacy.html
+
+Still open: a test on a second projector.

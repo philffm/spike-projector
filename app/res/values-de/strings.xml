@@ -100,4 +100,6 @@
   <string name="icon">Icon</string>
   <string name="icon_h">Wähle mit den Pfeilen ein Icon und drücke OK.</string>
   <string name="icon_ok">Icon gespeichert</string>
+  <string name="demo">Mit Beispielorten ansehen</string>
+  <string name="demo_h">Demo mit Beispielorten. Am Projektor ändert sich nichts.</string>
 </resources>

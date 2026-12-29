@@ -6,7 +6,7 @@ MARK = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="cur
 T = {
 'en': dict(up='', other='de/index.html', olang='de', oname='Deutsch', title='Spike projector tools', desc='Landing page for Spike, an app that remembers a projector\'s keystone correction for each place. Try moving a projector between three rooms and restoring the picture, then read what it does and how to set it up. Bold tape colours on a paper ground.',
  n1='What it does', n2='Setup', h1='Every place remembers its picture', lead='Correct your projector once per place. When it comes back, press OK and the picture fits again.',
- move='Move the projector', ok='Press OK', state='Projector tools · in development · first for XGIMI, more to come · planned as free and open source',
+ move='Move the projector', ok='Press OK', state='Projector tools · free and open source · first for XGIMI, tested on the G0035', get='Download Spike', getn='APK for Android TV projectors. The source code is on <a href="https://github.com/philffm/spike-projector">GitHub</a>.',
  rooms=['Bedroom', 'Living room', 'Kitchen'], crooked='%s: the picture is crooked.', fits='%s: picture restored.', aria='Illustration of a projector on a table throwing a picture onto a wall',
  how='Correct once per place', steps=[('Correct', 'Line the picture up by hand, one last time.'), ('Save', 'Give the place a name. It gets its own colour and icon, so a strip of tape can mark where the projector stands.'), ('Return', 'Put the projector back on its mark, choose the place and press OK.')],
  feat='It notices when you move it', shots=[('1-moved', 'Asks where it is', 'After a move, Spike opens with its best guess already selected.'), ('2-home', 'Brings the sound back too', 'Each place can remember its Bluetooth speaker.'), ('5-fix', 'Automatic, manual, undo', 'Start XGIMI\'s own correction from the same screen, and take it back if it misses.'), ('3-plan', 'A floor plan, if you want one', 'Handy with many places. You never have to set it up.')], shotnote='The real app, with sample places and speakers.',
@@ -16,7 +16,7 @@ T = {
  don='Support Spike', donp='If Spike saves you a few trips through the keystone menu, you can chip in with an amount you choose. You pay at Stripe, through byphil.eu.', donb='Choose an amount', donu='https://byphil.eu/donate?for=spike', donq='donate-qr.svg', dona='QR code for byphil.eu/donate?for=spike', foot='Spike is an independent app and is not affiliated with XGIMI.', sib='From the maker of Velin Ride', priv='Privacy', imp='Imprint'),
 'de': dict(up='../', other='../index.html', olang='en', oname='English', title='Spike Beamer-Tools', desc='Landingpage für Spike, eine App, die sich die Trapezkorrektur eines Projektors für jeden Ort merkt. Man kann einen Projektor zwischen drei Räumen umstellen und das Bild wiederherstellen und liest, was die App kann und wie man sie einrichtet. Kräftige Klebeband-Farben auf Papiergrund.',
  n1='Funktionen', n2='Einrichtung', h1='Jeder Ort merkt sich sein Bild', lead='Korrigiere deinen Beamer einmal pro Ort. Steht er wieder da, drückst du OK und das Bild passt.',
- move='Beamer umstellen', ok='OK drücken', state='Beamer-Tools · in Entwicklung · zuerst für XGIMI, weitere sollen folgen · kostenlos und Open Source geplant',
+ move='Beamer umstellen', ok='OK drücken', state='Beamer-Tools · kostenlos und Open Source · zuerst für XGIMI, getestet mit dem G0035', get='Spike herunterladen', getn='APK für Projektoren mit Android TV. Der Quellcode liegt auf <a href="https://github.com/philffm/spike-projector">GitHub</a>.',
  rooms=['Schlafzimmer', 'Wohnzimmer', 'Küche'], crooked='%s: Das Bild ist schief.', fits='%s: Bild wiederhergestellt.', aria='Illustration: Ein Projektor auf einem Tisch wirft ein Bild an die Wand',
  how='Einmal pro Ort korrigieren', steps=[('Korrigieren', 'Richte das Bild ein letztes Mal von Hand aus.'), ('Speichern', 'Gib dem Ort einen Namen. Er bekommt eine eigene Farbe und ein Icon, und ein Streifen Klebeband markiert, wo der Beamer steht.'), ('Zurückstellen', 'Stell den Beamer auf seine Markierung, wähle den Ort und drücke OK.')],
  feat='Spike merkt, wenn du den Beamer bewegst', shots=[('1-moved', 'Fragt, wo er steht', 'Nach dem Umstellen öffnet sich Spike, und der wahrscheinlichste Ort ist schon ausgewählt.'), ('2-home', 'Bringt auch den Ton zurück', 'Jeder Ort kann sich seinen Bluetooth-Lautsprecher merken.'), ('5-fix', 'Automatisch, manuell, rückgängig', 'Starte die Korrektur von XGIMI im selben Bildschirm und nimm sie zurück, wenn sie danebenliegt.'), ('3-plan', 'Ein Grundriss, wenn du magst', 'Praktisch bei vielen Orten. Einrichten musst du ihn nicht.')], shotnote='Die echte App mit Beispielorten, hier auf Englisch. Die App gibt es auch auf Deutsch.',
@@ -54,11 +54,25 @@ def page(l, t):
 <section class="w"><h2>{t['how']}</h2>{tri(t['steps'], True)}</section>
 <section class="w dark" id="features"><h2>{t['feat']}</h2><div class="g2">{''.join(f'<figure><img src="{t["up"]}img/screenshot-{f}.jpg" width="1920" height="1080" alt="{h}"><div><h3>{h}</h3><p>{p}</p></div></figure>' for f, h, p in t['shots'])}</div><p class="small" style="margin-top:28px">{t['shotnote']}</p></section>
 <section class="w blue"><h2>{t['know']}</h2>{tri(t['knowp'])}</section>
-<section class="w" id="setup"><h2>{t['setup']}</h2><p style="margin-top:14px">{t['setp']}</p><ol>{''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in t['set'])}</ol></section>
+<section class="w" id="setup"><h2>{t['setup']}</h2><p style="margin-top:14px">{t['setp']}</p><ol>{''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in t['set'])}</ol><p class="get"><a class="btn main" href="https://github.com/philffm/spike-projector/releases/latest/download/spike.apk">{t['get']}</a></p><p class="small">{t['getn']}</p></section>
 <section class="w yellow"><h2>{t['limits']}</h2>{tri(t['lim'])}</section>
 <section class="w" id="support"><div class="give"><div><h2>{t['don']}</h2><p>{t['donp']}</p><p><a class="btn main" href="{t['donu']}">{t['donb']}</a></p></div><img src="{t['up']}img/{t['donq']}" width="200" height="200" alt="{t['dona']}"></div></section>
-<footer class="w dark small"><p>{t['foot']}</p><p>{t['sib']} · <a href="https://byphil.eu/terms.html#privacy">{t['priv']}</a> · <a href="https://byphil.eu/terms.html#impressum">{t['imp']}</a></p></footer>
+<footer class="w dark small"><p>{t['foot']}</p><p>{t['sib']} · <a href="privacy.html">{t['priv']}</a> · <a href="https://byphil.eu/terms.html#impressum">{t['imp']}</a></p></footer>
 <script>{js}</script></body></html>
 '''
+def policy(l, t):
+    import re, html
+    out = []; items = []
+    for b in (SITE.parent / ('play/PRIVACY.de.md' if l == 'de' else 'play/PRIVACY.md')).read_text(encoding='utf-8').strip().split('\n\n'):
+        b = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', html.escape(b, quote=False))
+        if b.startswith('## '): out.append(f'<h2>{b[3:]}</h2>')
+        elif b.startswith('# '): head = b[2:]; out.append(f'<h1>{head}</h1>')
+        elif b.startswith('- '): out.append('<ul>' + ''.join(f'<li>{x[2:]}</li>' for x in b.split('\n')) + '</ul>')
+        else: out.append(f'<p>{b}</p>')
+    return f'''<!DOCTYPE html>
+<html lang="{l}"><head><meta charset="utf-8"><title>{head}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{t['up']}style.css"></head><body>
+<nav class="w"><a class="brand" href="index.html">{MARK}Spike</a><div><a href="{'../privacy.html' if l == 'de' else 'de/privacy.html'}" hreflang="{t['olang']}" lang="{t['olang']}">{t['oname']}</a></div></nav><main class="w policy">{''.join(out)}</main></body></html>
+'''
 for l, t in T.items():
+    (SITE / ('de' if l == 'de' else '.')).mkdir(parents=True, exist_ok=True); (SITE / ('de/privacy.html' if l == 'de' else 'privacy.html')).write_text(policy(l, t), encoding='utf-8')
     out = SITE / ('de/index.html' if l == 'de' else 'index.html'); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page(l, t), encoding='utf-8')
