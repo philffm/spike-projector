@@ -11,11 +11,20 @@
 
 Works with XGIMI (tested: G0035, Android 14). Other brands can join through a driver, see [docs/drivers.md](docs/drivers.md). On a projector it doesn't know, Spike changes nothing.
 
-## Set up
+## Install
 
-1. Install `spike.apk`.
-2. Unlock the developer options (press OK seven times on the build number) and switch on USB debugging. Only do this on a network you trust.
-3. Open Spike and choose "Always allow".
+**[Download spike.apk](https://github.com/philffm/spike-projector/releases/latest/download/spike.apk)** · [Website](https://philffm.github.io/spike-projector/) · [All releases](https://github.com/philffm/spike-projector/releases)
+
+1. **Install the APK.** Open it from a USB stick, or load it with a downloader app. Allow unknown apps when the projector asks.
+2. **Switch on USB debugging.** Press OK seven times on the build number, then find it in developer options. Only do this on a network you trust.
+3. **Open Spike** and choose "Always allow" when the projector asks.
+4. **Save your first place.** Correct the picture, choose Save place and type a name.
+
+![Spike asks where the projector is after a move](site/img/screenshot-1-moved.jpg)
+
+## Help test
+
+Have another XGIMI model, or found a bug? Tell us what works in the [Google Group](https://groups.google.com/g/spike-projector-tools) or open an [issue](https://github.com/philffm/spike-projector/issues).
 
 ## Develop
 
